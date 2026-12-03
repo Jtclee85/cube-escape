@@ -105,7 +105,7 @@ TEST_DATABASE_ADMIN_URL=postgres://postgres@localhost:54329/postgres npm run tes
 
 **미완료 / 배포 전 해야 할 일**
 - 실제 Supabase 프로젝트 연결, 마이그레이션 적용, 매직 링크 리디렉트 URL 등록 ([docs/setup.md](docs/setup.md))
-- Vercel 배포·환경 변수·Cron 동작 확인 — **배포하지 않았고 Vercel 에서 실행해 보지 않았습니다.** `vercel.json` 과 `api/*.ts` 는 Vercel 문서 형식을 따랐지만 검증되지 않았습니다.
+- Vercel: 2026-12-03 프로덕션 배포됨 (https://cube-escape-blond.vercel.app). 화면·연습장·`/api/health` 동작 확인. **학급 모드 환경 변수는 아직 넣지 않아** 학생·교사 화면은 '설정 필요'를 안내합니다. 환경 변수 설정 후 재배포와 Cron 실행 확인이 남아 있습니다.
 - 실제 메일 발송(Supabase Auth SMTP)과 실제 학교 기기·전자칠판에서의 사용 확인
 - 개인정보 처리 안내의 법률 검토, 운영 기관·연락처 기재, Vercel·Supabase 로그 항목·보관 기간 확인
 - 최종 서비스 이름과 공개 라이선스 결정

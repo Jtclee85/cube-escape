@@ -1,13 +1,15 @@
 import { DEFAULT_RETENTION_DAYS } from '../core/policy'
-import { navigate } from '../lib/router'
+import { Foot, Wordmark } from './Home'
 
 /** 개인정보 처리 안내 '초안'. 법률 검토를 거친 문서가 아니다. */
 export default function PrivacyPage() {
   return (
-    <div className="page privacy">
-      <button className="link" onClick={() => navigate('/')}>
-        ← 처음으로
-      </button>
+    <div className="playfield">
+      <div className="playfield-inner">
+        <div className="topline">
+          <Wordmark />
+        </div>
+        <main className="privacy stage-card" style={{ maxWidth: 820 }}>
       <h1>개인정보 처리 안내 (초안)</h1>
       <p className="notice">
         이 문서는 서비스 운영자가 배포 전에 검토·보완해야 하는 <b>초안</b>입니다. 법률 검토를 마친 문서가 아니며, 실제 운영 기관·연락처·보관 기간 설정에
@@ -58,6 +60,9 @@ export default function PrivacyPage() {
 
       <h2>7. 문의</h2>
       <p>운영 기관과 개인정보 담당자 연락처: (배포 전 기재 필요)</p>
+        </main>
+        <Foot />
+      </div>
     </div>
   )
 }

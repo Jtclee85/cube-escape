@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T11:59:28+00:00",
+  "title": "Design System: Cube Escape – 쌓기나무 탈출",
+  "extensions": {
+    "colorMeta": {
+      "sky": {
+        "role": "neutral",
+        "displayName": "Mint Sky",
+        "canonical": "#cdebe3",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 177.7)",
+          "oklch(26.4% 0.008 177.7)",
+          "oklch(37.9% 0.008 177.7)",
+          "oklch(49.3% 0.011 177.7)",
+          "oklch(60.7% 0.017 177.7)",
+          "oklch(72.1% 0.023 177.7)",
+          "oklch(83.6% 0.029 177.7)",
+          "oklch(95.0% 0.017 177.7)"
+        ]
+      },
+      "tray": {
+        "role": "primary",
+        "displayName": "Pegboard Teal",
+        "canonical": "#1e6b63",
+        "tonalRamp": [
+          "oklch(15.0% 0.035 185.0)",
+          "oklch(26.4% 0.049 185.0)",
+          "oklch(37.9% 0.062 185.0)",
+          "oklch(49.3% 0.073 185.0)",
+          "oklch(60.7% 0.059 185.0)",
+          "oklch(72.1% 0.045 185.0)",
+          "oklch(83.6% 0.032 185.0)",
+          "oklch(95.0% 0.010 185.0)"
+        ]
+      },
+      "tray-deep": {
+        "role": "primary",
+        "displayName": "Deep Pegboard",
+        "canonical": "#154d47",
+        "tonalRamp": [
+          "oklch(15.0% 0.036 184.9)",
+          "oklch(26.4% 0.047 184.9)",
+          "oklch(37.9% 0.058 184.9)",
+          "oklch(49.3% 0.048 184.9)",
+          "oklch(60.7% 0.037 184.9)",
+          "oklch(72.1% 0.027 184.9)",
+          "oklch(83.6% 0.016 184.9)",
+          "oklch(95.0% 0.008 184.9)"
+        ]
+      },
+      "tray-cell": {
+        "role": "primary",
+        "displayName": "Tray Cell Teal",
+        "canonical": "#2a8277",
+        "tonalRamp": [
+          "oklch(15.0% 0.030 183.4)",
+          "oklch(26.4% 0.045 183.4)",
+          "oklch(37.9% 0.061 183.4)",
+          "oklch(49.3% 0.076 183.4)",
+          "oklch(60.7% 0.076 183.4)",
+          "oklch(72.1% 0.061 183.4)",
+          "oklch(83.6% 0.046 183.4)",
+          "oklch(95.0% 0.016 183.4)"
+        ]
+      },
+      "wood": {
+        "role": "neutral",
+        "displayName": "Maple",
+        "canonical": "#e7b877",
+        "tonalRamp": [
+          "oklch(15.0% 0.025 74.6)",
+          "oklch(26.4% 0.025 74.6)",
+          "oklch(37.9% 0.030 74.6)",
+          "oklch(49.3% 0.049 74.6)",
+          "oklch(60.7% 0.067 74.6)",
+          "oklch(72.1% 0.085 74.6)",
+          "oklch(83.6% 0.095 74.6)",
+          "oklch(95.0% 0.041 74.6)"
+        ]
+      },
+      "wood-dark": {
+        "role": "neutral",
+        "displayName": "Maple Shade",
+        "canonical": "#b9844a",
+        "tonalRamp": [
+          "oklch(15.0% 0.025 67.0)",
+          "oklch(26.4% 0.037 67.0)",
+          "oklch(37.9% 0.056 67.0)",
+          "oklch(49.3% 0.074 67.0)",
+          "oklch(60.7% 0.092 67.0)",
+          "oklch(72.1% 0.089 67.0)",
+          "oklch(83.6% 0.070 67.0)",
+          "oklch(95.0% 0.028 67.0)"
+        ]
+      },
+      "wood-ink": {
+        "role": "neutral",
+        "displayName": "Maple Ink",
+        "canonical": "#6b4521",
+        "tonalRamp": [
+          "oklch(15.0% 0.041 62.1)",
+          "oklch(26.4% 0.054 62.1)",
+          "oklch(37.9% 0.067 62.1)",
+          "oklch(49.3% 0.065 62.1)",
+          "oklch(60.7% 0.052 62.1)",
+          "oklch(72.1% 0.038 62.1)",
+          "oklch(83.6% 0.025 62.1)",
+          "oklch(95.0% 0.010 62.1)"
+        ]
+      },
+      "back": {
+        "role": "secondary",
+        "displayName": "Cobalt Back Plate",
+        "canonical": "#2d5bd7",
+        "tonalRamp": [
+          "oklch(15.0% 0.082 264.8)",
+          "oklch(26.4% 0.118 264.8)",
+          "oklch(37.9% 0.154 264.8)",
+          "oklch(49.3% 0.190 264.8)",
+          "oklch(60.7% 0.169 264.8)",
+          "oklch(72.1% 0.133 264.8)",
+          "oklch(83.6% 0.097 264.8)",
+          "oklch(95.0% 0.032 264.8)"
+        ]
+      },
+      "back-lip": {
+        "role": "secondary",
+        "displayName": "Cobalt Lip",
+        "canonical": "#1e3f9e",
+        "tonalRamp": [
+          "oklch(15.0% 0.094 265.2)",
+          "oklch(26.4% 0.123 265.2)",
+          "oklch(37.9% 0.152 265.2)",
+          "oklch(49.3% 0.137 265.2)",
+          "oklch(60.7% 0.108 265.2)",
+          "oklch(72.1% 0.079 265.2)",
+          "oklch(83.6% 0.050 265.2)",
+          "oklch(95.0% 0.021 265.2)"
+        ]
+      },
+      "back-tint": {
+        "role": "secondary",
+        "displayName": "Cobalt Wash",
+        "canonical": "#e3eafb",
+        "tonalRamp": [
+          "oklch(15.0% 0.024 267.9)",
+          "oklch(26.4% 0.024 267.9)",
+          "oklch(37.9% 0.024 267.9)",
+          "oklch(49.3% 0.024 267.9)",
+          "oklch(60.7% 0.024 267.9)",
+          "oklch(72.1% 0.024 267.9)",
+          "oklch(83.6% 0.024 267.9)",
+          "oklch(95.0% 0.013 267.9)"
+        ]
+      },
+      "left": {
+        "role": "secondary",
+        "displayName": "Marigold Left Plate",
+        "canonical": "#f2b705",
+        "tonalRamp": [
+          "oklch(15.0% 0.041 85.0)",
+          "oklch(26.4% 0.041 85.0)",
+          "oklch(37.9% 0.051 85.0)",
+          "oklch(49.3% 0.081 85.0)",
+          "oklch(60.7% 0.112 85.0)",
+          "oklch(72.1% 0.142 85.0)",
+          "oklch(83.6% 0.159 85.0)",
+          "oklch(95.0% 0.069 85.0)"
+        ]
+      },
+      "left-lip": {
+        "role": "secondary",
+        "displayName": "Marigold Lip",
+        "canonical": "#b88900",
+        "tonalRamp": [
+          "oklch(15.0% 0.034 84.2)",
+          "oklch(26.4% 0.050 84.2)",
+          "oklch(37.9% 0.075 84.2)",
+          "oklch(49.3% 0.099 84.2)",
+          "oklch(60.7% 0.124 84.2)",
+          "oklch(72.1% 0.121 84.2)",
+          "oklch(83.6% 0.097 84.2)",
+          "oklch(95.0% 0.038 84.2)"
+        ]
+      },
+      "left-ink": {
+        "role": "secondary",
+        "displayName": "Marigold Ink",
+        "canonical": "#3b2a00",
+        "tonalRamp": [
+          "oklch(15.0% 0.047 84.8)",
+          "oklch(26.4% 0.058 84.8)",
+          "oklch(37.9% 0.053 84.8)",
+          "oklch(49.3% 0.042 84.8)",
+          "oklch(60.7% 0.031 84.8)",
+          "oklch(72.1% 0.020 84.8)",
+          "oklch(83.6% 0.015 84.8)",
+          "oklch(95.0% 0.008 84.8)"
+        ]
+      },
+      "left-tint": {
+        "role": "secondary",
+        "displayName": "Marigold Wash",
+        "canonical": "#fdf3cf",
+        "tonalRamp": [
+          "oklch(15.0% 0.012 94.3)",
+          "oklch(26.4% 0.012 94.3)",
+          "oklch(37.9% 0.012 94.3)",
+          "oklch(49.3% 0.012 94.3)",
+          "oklch(60.7% 0.021 94.3)",
+          "oklch(72.1% 0.029 94.3)",
+          "oklch(83.6% 0.038 94.3)",
+          "oklch(95.0% 0.025 94.3)"
+        ]
+      },
+      "tomato": {
+        "role": "tertiary",
+        "displayName": "Tomato",
+        "canonical": "#e5483a",
+        "tonalRamp": [
+          "oklch(15.0% 0.049 29.0)",
+          "oklch(26.4% 0.083 29.0)",
+          "oklch(37.9% 0.119 29.0)",
+          "oklch(49.3% 0.155 29.0)",
+          "oklch(60.7% 0.191 29.0)",
+          "oklch(72.1% 0.165 29.0)",
+          "oklch(83.6% 0.129 29.0)",
+          "oklch(95.0% 0.050 29.0)"
+        ]
+      },
+      "tomato-lip": {
+        "role": "tertiary",
+        "displayName": "Tomato Lip",
+        "canonical": "#b23226",
+        "tonalRamp": [
+          "oklch(15.0% 0.070 29.4)",
+          "oklch(26.4% 0.101 29.4)",
+          "oklch(37.9% 0.131 29.4)",
+          "oklch(49.3% 0.162 29.4)",
+          "oklch(60.7% 0.141 29.4)",
+          "oklch(72.1% 0.111 29.4)",
+          "oklch(83.6% 0.080 29.4)",
+          "oklch(95.0% 0.026 29.4)"
+        ]
+      },
+      "tomato-tint": {
+        "role": "tertiary",
+        "displayName": "Tomato Wash",
+        "canonical": "#fde4e1",
+        "tonalRamp": [
+          "oklch(15.0% 0.028 25.9)",
+          "oklch(26.4% 0.028 25.9)",
+          "oklch(37.9% 0.028 25.9)",
+          "oklch(49.3% 0.028 25.9)",
+          "oklch(60.7% 0.028 25.9)",
+          "oklch(72.1% 0.028 25.9)",
+          "oklch(83.6% 0.028 25.9)",
+          "oklch(95.0% 0.015 25.9)"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Leaf Green",
+        "canonical": "#24864a",
+        "tonalRamp": [
+          "oklch(15.0% 0.046 152.0)",
+          "oklch(26.4% 0.070 152.0)",
+          "oklch(37.9% 0.093 152.0)",
+          "oklch(49.3% 0.117 152.0)",
+          "oklch(60.7% 0.116 152.0)",
+          "oklch(72.1% 0.093 152.0)",
+          "oklch(83.6% 0.070 152.0)",
+          "oklch(95.0% 0.025 152.0)"
+        ]
+      },
+      "ok-lip": {
+        "role": "tertiary",
+        "displayName": "Leaf Lip",
+        "canonical": "#17643a",
+        "tonalRamp": [
+          "oklch(15.0% 0.053 154.4)",
+          "oklch(26.4% 0.071 154.4)",
+          "oklch(37.9% 0.089 154.4)",
+          "oklch(49.3% 0.093 154.4)",
+          "oklch(60.7% 0.075 154.4)",
+          "oklch(72.1% 0.056 154.4)",
+          "oklch(83.6% 0.038 154.4)",
+          "oklch(95.0% 0.013 154.4)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Pine Ink",
+        "canonical": "#17302c",
+        "tonalRamp": [
+          "oklch(15.0% 0.025 182.5)",
+          "oklch(26.4% 0.031 182.5)",
+          "oklch(37.9% 0.027 182.5)",
+          "oklch(49.3% 0.022 182.5)",
+          "oklch(60.7% 0.016 182.5)",
+          "oklch(72.1% 0.010 182.5)",
+          "oklch(83.6% 0.008 182.5)",
+          "oklch(95.0% 0.004 182.5)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Pine Ink Soft",
+        "canonical": "#46605a",
+        "tonalRamp": [
+          "oklch(15.0% 0.016 179.0)",
+          "oklch(26.4% 0.022 179.0)",
+          "oklch(37.9% 0.028 179.0)",
+          "oklch(49.3% 0.031 179.0)",
+          "oklch(60.7% 0.025 179.0)",
+          "oklch(72.1% 0.019 179.0)",
+          "oklch(83.6% 0.013 179.0)",
+          "oklch(95.0% 0.004 179.0)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Toy Paper",
+        "canonical": "#fbfcfa",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 128.5)",
+          "oklch(26.4% 0.003 128.5)",
+          "oklch(37.9% 0.003 128.5)",
+          "oklch(49.3% 0.003 128.5)",
+          "oklch(60.7% 0.003 128.5)",
+          "oklch(72.1% 0.003 128.5)",
+          "oklch(83.6% 0.003 128.5)",
+          "oklch(95.0% 0.002 128.5)"
+        ]
+      },
+      "work": {
+        "role": "neutral",
+        "displayName": "Work Ground",
+        "canonical": "#f2f6f4",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 165.0)",
+          "oklch(26.4% 0.005 165.0)",
+          "oklch(37.9% 0.005 165.0)",
+          "oklch(49.3% 0.005 165.0)",
+          "oklch(60.7% 0.005 165.0)",
+          "oklch(72.1% 0.005 165.0)",
+          "oklch(83.6% 0.005 165.0)",
+          "oklch(95.0% 0.003 165.0)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "#cfdcd8",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 175.7)",
+          "oklch(26.4% 0.015 175.7)",
+          "oklch(37.9% 0.015 175.7)",
+          "oklch(49.3% 0.015 175.7)",
+          "oklch(60.7% 0.015 175.7)",
+          "oklch(72.1% 0.015 175.7)",
+          "oklch(83.6% 0.015 175.7)",
+          "oklch(95.0% 0.008 175.7)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Seam Strong",
+        "canonical": "#9fb6b0",
+        "tonalRamp": [
+          "oklch(15.0% 0.027 178.1)",
+          "oklch(26.4% 0.027 178.1)",
+          "oklch(37.9% 0.027 178.1)",
+          "oklch(49.3% 0.027 178.1)",
+          "oklch(60.7% 0.027 178.1)",
+          "oklch(72.1% 0.027 178.1)",
+          "oklch(83.6% 0.027 178.1)",
+          "oklch(95.0% 0.014 178.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home headline only (Do Hyeon)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Stage cards, plates, result heading, page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Teacher section heads, card captions, direction chips, gate labels."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Timer, cube count, 완성 key, code input; tabular."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text; root 18px, 21px at 1600px+."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "HUD sub-labels, legend, camera captions, form labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "part-lift",
+        "value": "0 6px 16px rgba(23, 48, 44, 0.16)",
+        "purpose": "Every HUD part, punched card, stage card and the 완성 key."
+      },
+      {
+        "name": "plate-lift",
+        "value": "0 14px 40px rgba(21, 77, 71, 0.28)",
+        "purpose": "Ready/judging plates and result sheet (0.3 alpha) only."
+      },
+      {
+        "name": "toy-lip",
+        "value": "border-bottom: 5px solid <lip colour>; 8px on 완성 and level keys",
+        "purpose": "Key thickness; compresses to 2px (3px on 완성) on press."
+      },
+      {
+        "name": "bevel-inset",
+        "value": "inset 0 -3px 0 var(--wood-dark) … inset 0 -6px 0 <lip>",
+        "purpose": "Maple cells, code cubes, waiting dots, seal, selected switch option."
+      },
+      {
+        "name": "punched-hole",
+        "value": "inset 0 3px 0 rgba(0, 0, 0, 0.22)",
+        "purpose": "Target hole cut through a card."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid var(--left); outline-offset: 2px; box-shadow: 0 0 0 5px var(--ink)",
+        "purpose": "All focusable elements."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Key press (90ms), toasts (220ms), waiting-dot hop."
+      },
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Plate entry (320ms), result sheet (420ms), culprit marker pop (260ms)."
+      },
+      {
+        "name": "cube-drop",
+        "value": "fall 0.7u in 140ms, damped squash 200ms",
+        "purpose": "Placing a cube in 3D."
+      },
+      {
+        "name": "cube-pop",
+        "value": "rise 0.6u, scale to 0.3, fade over 240ms",
+        "purpose": "Removing a cube in 3D."
+      },
+      {
+        "name": "gate-fail-shake",
+        "value": "sin(t*60)*0.06*(1-t) units",
+        "purpose": "Failed gate rattles at the judging plane, turned tomato."
+      },
+      {
+        "name": "success-hop",
+        "value": "two hops, 0.35u peak, last 38% of animation",
+        "purpose": "Structure celebrates as plates pass through."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "3D drop/pop/hop skipped; CSS durations 1ms",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 760px"
+      },
+      {
+        "name": "single-column",
+        "value": "max-width: 900px"
+      },
+      {
+        "name": "scene-offset",
+        "value": "min-width: 900px (3D view offset)"
+      },
+      {
+        "name": "wide-hud",
+        "value": "min-width: 1024px"
+      },
+      {
+        "name": "board",
+        "value": "min-width: 1600px"
+      },
+      {
+        "name": "short-tablet",
+        "value": "max-height: 820px and min-width: 761px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Toy Key (default)",
+      "kind": "button",
+      "refersTo": "button-key",
+      "description": "Paper key with a compressing bottom lip; secondary actions.",
+      "html": "<button class=\"ds-key\">다음 문제</button>",
+      "css": ".ds-key{font-family:var(--font-ui);font-weight:650;font-size:18px;min-height:48px;min-width:48px;padding:.45em 1em;display:inline-flex;align-items:center;justify-content:center;gap:.45em;border-radius:10px;border:2px solid var(--line);border-bottom:5px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform 90ms var(--ease-out),border-bottom-width 90ms var(--ease-out),background-color 150ms;}.ds-key:hover{background:#fff}.ds-key:active{transform:translateY(3px);border-bottom-width:2px}.ds-key:focus-visible{outline:3px solid var(--left);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}"
+    },
+    {
+      "name": "Primary Key",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Teal key for the main non-go action (teacher start, code reissue).",
+      "html": "<button class=\"ds-key-primary\">코드 재발급</button>",
+      "css": ".ds-key-primary{font-family:var(--font-ui);font-weight:650;font-size:18px;min-height:48px;min-width:48px;padding:.45em 1em;display:inline-flex;align-items:center;justify-content:center;gap:.45em;border-radius:10px;border:2px solid var(--line);border-bottom:5px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform 90ms var(--ease-out),border-bottom-width 90ms var(--ease-out),background-color 150ms;background:var(--tray);border-color:var(--tray);border-bottom-color:var(--tray-deep);color:#fff}.ds-key-primary:hover{background:#237a71}.ds-key-primary:active{transform:translateY(3px);border-bottom-width:2px}.ds-key-primary:focus-visible{outline:3px solid var(--left);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}"
+    },
+    {
+      "name": "Go Key",
+      "kind": "button",
+      "refersTo": "button-go",
+      "description": "Tomato key; the single go action per screen.",
+      "html": "<button class=\"ds-key-go\">입장 <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-key-go{font-family:var(--font-ui);font-weight:650;font-size:18px;min-height:48px;min-width:48px;padding:.45em 1em;display:inline-flex;align-items:center;justify-content:center;gap:.45em;border-radius:10px;border:2px solid var(--line);border-bottom:5px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform 90ms var(--ease-out),border-bottom-width 90ms var(--ease-out),background-color 150ms;background:var(--tomato);border-color:var(--tomato);border-bottom-color:var(--tomato-lip);color:#fff}.ds-key-go:hover{background:#ee5546}.ds-key-go:active{transform:translateY(3px);border-bottom-width:2px}.ds-key-go:focus-visible{outline:3px solid var(--left);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}"
+    },
+    {
+      "name": "Danger Key",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Outlined destructive action; never filled.",
+      "html": "<button class=\"ds-key-danger\">학급 삭제</button>",
+      "css": ".ds-key-danger{font-family:var(--font-ui);font-weight:650;font-size:18px;min-height:48px;min-width:48px;padding:.45em 1em;display:inline-flex;align-items:center;justify-content:center;gap:.45em;border-radius:10px;border:2px solid var(--line);border-bottom:5px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform 90ms var(--ease-out),border-bottom-width 90ms var(--ease-out),background-color 150ms;color:var(--tomato-lip);border-color:#f2b9b2;border-bottom-color:#e39a91}.ds-key-danger:hover{background:#fff}.ds-key-danger:active{transform:translateY(3px);border-bottom-width:2px}.ds-key-danger:focus-visible{outline:3px solid var(--left);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}"
+    },
+    {
+      "name": "완성 Submit Key",
+      "kind": "button",
+      "refersTo": "button-submit",
+      "description": "The one big tomato key at bottom-right of the game.",
+      "html": "<button class=\"ds-submit\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg> 완성!</button>",
+      "css": ".ds-submit{font-family:var(--font-ui);font-weight:650;font-size:18px;min-height:48px;min-width:48px;padding:.45em 1em;display:inline-flex;align-items:center;justify-content:center;gap:.45em;border-radius:10px;border:2px solid var(--line);border-bottom:5px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform 90ms var(--ease-out),border-bottom-width 90ms var(--ease-out),background-color 150ms;font-family:var(--font-display);font-weight:400;font-size:2rem;min-width:210px;min-height:84px;border-radius:20px;border-bottom-width:8px;background:var(--tomato);border-color:var(--tomato);border-bottom-color:var(--tomato-lip);color:#fff;box-shadow:0 6px 16px rgba(23,48,44,.16)}.ds-submit:hover{background:#ee5546}.ds-submit:active{transform:translateY(5px);border-bottom-width:3px}.ds-submit:focus-visible{outline:3px solid var(--left);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}"
+    },
+    {
+      "name": "Mode Switch",
+      "kind": "nav",
+      "refersTo": "switch",
+      "description": "Segmented 쌓기/빼기/돌리기 control in a deep-pegboard trough.",
+      "html": "<div class=\"ds-switch\" role=\"radiogroup\"><button role=\"radio\" aria-checked=\"true\">쌓기</button><button role=\"radio\" aria-checked=\"false\">빼기</button><button role=\"radio\" aria-checked=\"false\">돌리기</button></div>",
+      "css": ".ds-switch{display:inline-flex;background:var(--tray-deep);padding:5px;border-radius:16px;gap:4px}.ds-switch button{font-family:var(--font-ui);font-weight:650;font-size:1.05rem;min-height:56px;padding:.3em 1.1em;border:0;border-radius:12px;background:transparent;color:#d4ece6;cursor:pointer}.ds-switch button:hover{background:rgba(255,255,255,.08)}.ds-switch button[aria-checked=true]{background:var(--paper);color:var(--ink);box-shadow:inset 0 -4px 0 var(--line-strong)}.ds-switch button:active{transform:translateY(2px)}.ds-switch button:focus-visible{outline:3px solid var(--left);outline-offset:2px}"
+    },
+    {
+      "name": "Punched Target Card",
+      "kind": "custom",
+      "refersTo": "target-card-back",
+      "description": "Gate plate with punched holes; cells show hole, filled, hit (hatched), extra (X), missing (O).",
+      "html": "<figure class=\"ds-mask\"><figcaption>뒤 게이트</figcaption><div class=\"ds-grid\"><i class=\"ds-c t\"></i><i class=\"ds-c\"></i><i class=\"ds-c x\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg></i><i class=\"ds-c t m\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg></i><i class=\"ds-c h\"></i><i class=\"ds-c\"></i><i class=\"ds-c t f\"></i><i class=\"ds-c t f\"></i><i class=\"ds-c t\"></i></div></figure>",
+      "css": ".ds-mask{margin:0;padding:8px 10px 10px;border-radius:14px;background:var(--back);color:#fff;box-shadow:0 6px 16px rgba(23,48,44,.16);width:max-content}.ds-mask figcaption{font-family:var(--font-display);font-size:1.15rem;line-height:1;margin:2px 0 8px}.ds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:132px}.ds-c{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;background:rgba(0,0,0,.18)}.ds-c.t{background:var(--sky);box-shadow:inset 0 3px 0 rgba(0,0,0,.22)}.ds-c.f{background:var(--wood);box-shadow:inset 0 -3px 0 var(--wood-dark)}.ds-c.h{background:repeating-linear-gradient(45deg,var(--wood) 0 5px,var(--tomato) 5px 9px)}.ds-c.x{background:var(--tomato);color:#fff;box-shadow:inset 0 0 0 3px #fff}.ds-c.m{background:#fff;color:var(--tomato-lip);box-shadow:inset 0 0 0 3px var(--tomato)}"
+    },
+    {
+      "name": "HUD Timer Part",
+      "kind": "custom",
+      "refersTo": "hud-part",
+      "description": "Paper part with Do Hyeon numerals and a shrinking gate track.",
+      "html": "<div class=\"ds-timer\"><span>남은 시간</span><strong>55초</strong><span class=\"ds-track\"><b style=\"width:92%\"></b></span></div>",
+      "css": ".ds-timer{display:flex;align-items:center;gap:12px;padding:6px 16px 6px 14px;min-height:56px;font-weight:700;background:var(--paper);border-radius:14px;box-shadow:0 6px 16px rgba(23,48,44,.16)}.ds-timer span:first-child{font-size:.85rem;color:var(--ink-soft)}.ds-timer strong{font-family:var(--font-display);font-weight:400;font-size:2.2rem;line-height:1;font-variant-numeric:tabular-nums}.ds-track{position:relative;width:150px;height:14px;background:var(--work);border-radius:7px;box-shadow:inset 0 2px 0 rgba(0,0,0,.08);overflow:hidden}.ds-track b{position:absolute;inset:0 auto 0 0;background:var(--tray);border-radius:7px}"
+    },
+    {
+      "name": "Class Code Input",
+      "kind": "input",
+      "refersTo": "input-code",
+      "description": "Six-character class code entry on the home screen.",
+      "html": "<input class=\"ds-code\" placeholder=\"ABC234\" maxlength=\"6\" aria-label=\"학급코드\">",
+      "css": ".ds-code{font-family:var(--font-display);font-size:2.2rem;letter-spacing:.3em;text-transform:uppercase;width:8.4em;min-height:76px;padding:.3em .7em .3em .6em;border:3px solid var(--tray);border-radius:14px;background:#fff;color:var(--ink);caret-color:var(--tomato)}.ds-code::placeholder{color:var(--ink-soft)}.ds-code:focus-visible{outline:3px solid var(--left);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}"
+    },
+    {
+      "name": "Code Cubes",
+      "kind": "custom",
+      "refersTo": "code-cube",
+      "description": "Teacher join code as maple cube faces readable across a classroom.",
+      "html": "<div class=\"ds-cubes\"><span>S</span><span>6</span><span>U</span><span>T</span><span>X</span><span>8</span></div>",
+      "css": ".ds-cubes{display:flex;gap:8px}.ds-cubes span{width:62px;aspect-ratio:1;display:grid;place-items:center;font-family:var(--font-display);font-size:2.6rem;color:var(--wood-ink);background:var(--wood);border-radius:9px;box-shadow:inset 0 -6px 0 var(--wood-dark),inset 0 2px 0 #f3d3a2}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Toy Tray on the Table",
+    "overview": "Every student screen is a physical toy set seen from above a classroom desk: bevelled maple unit cubes stacked on a deep pegboard-teal tray, under a clear mint-sky field, with two painted toy plates (cobalt for the back, marigold for the left) sliding in with holes punched through them. The 3D board is the protagonist and runs full-bleed; the interface is not a panel around a canvas but a handful of separate toy parts resting on the scene: punched target cards, a timer with a shrinking track, a camera cluster, a tool tray, and one big tomato key that says 완성. Buttons are toy keys with a darker bottom lip that compresses when pressed.\n\nThe teacher console is the same world at rest: an off-white work ground, a pegboard-teal header band, Do Hyeon only for headings, Pretendard for everything else, tabular numerals in tables. The world enters there only through palette, type and one signature move, the join code rendered as six maple cube faces readable from the back of a classroom. Child-friendly, never childish; tidy, never SaaS.\n\nConfirmed rejections (owner): purple gradients, glassmorphism, heavy shadows, neon, repeated identical rounded cards, emoji UI icons, unnecessary badges, decorative English copy.",
+    "keyCharacteristics": [
+      "Full-bleed 3D tray scene; HUD as discrete physical parts, never a sidebar or toolbar frame.",
+      "Toy-key buttons: solid colour, darker bottom lip (5px) that compresses to 2px on press.",
+      "Direction is coded three ways at once: colour (cobalt back / marigold left), a drawn direction glyph, and the Korean word (뒤 / 왼쪽).",
+      "Failure is information: tomato ✕ (lucide X) for cells that stick out, ring ○ (lucide Circle) for holes not filled, hatching for collisions.",
+      "Maple wood is the material of the student's own work everywhere: 3D cubes, \"my shape\" cells, waiting dots, code cubes, illustrations."
+    ],
+    "rules": [
+      {
+        "name": "The Two Plates Rule",
+        "body": "Cobalt means back and marigold means left, everywhere, with no other use. Neither colour ever appears without its glyph and its word.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tomato Budget Rule",
+        "body": "Tomato is spent on failure and on the one go key of a screen. A screen with two filled tomato keys is wrong; secondary actions are paper keys.",
+        "section": "colors"
+      },
+      {
+        "name": "The Maple Is Yours Rule",
+        "body": "Wood tone marks the student's own structure and cubes. Never use maple for chrome, badges or decoration that is not a cube.",
+        "section": "colors"
+      },
+      {
+        "name": "The Keep-All Rule",
+        "body": "Korean text never breaks inside a word: `word-break: keep-all` with `overflow-wrap: break-word` on the body; headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Counting Numerals Rule",
+        "body": "Every number that changes or is compared (timer, cube count, table columns) uses tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Thickness, Not Float Rule",
+        "body": "A control shows it can be pressed by having a lip, not by hovering in the air. The lip is the world's native depth device and is not a banned hard-offset shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Lifts Rule",
+        "body": "Only part lift and plate lift exist. Anything heavier is the owner-banned heavy shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the 3D tray full-bleed and put controls on it as separate paper parts with the part lift (0 6px 16px rgba(23, 48, 44, 0.16)).",
+      "**Do** give every pressable control a darker bottom lip that compresses on press (5px to 2px, 3px travel).",
+      "**Do** pair cobalt with \"뒤\" and marigold with \"왼쪽\" plus the direction glyph, every time.",
+      "**Do** mark state with a drawn shape and a word as well as colour: lucide X for extra, lucide Circle for missing, maple/tomato hatching for collisions.",
+      "**Do** keep every target at least 48×48px, the 완성 key at 84px tall on tablets and desktops, and offer the keyboard column pad as an alternative to tapping the 3D board.",
+      "**Do** set Korean copy with keep-all word breaking and tabular numerals for anything counted.",
+      "**Do** spend tomato only on failure and on the single go key of a screen.",
+      "**Do** theme browser surfaces from the palette: marigold selection, tomato caret, seam-strong scrollbars, marigold + ink focus ring."
+    ],
+    "donts": [
+      "**Don't** use purple gradients, glassmorphism, neon, or heavy shadows beyond the two lifts.",
+      "**Don't** build screens from repeated identical rounded cards; teacher sections are bordered sheets with different jobs, student steps are a single stage card.",
+      "**Don't** use emoji or Unicode glyphs as icons; ✕ and ○ are drawn lucide icons.",
+      "**Don't** add badges, eyebrows or decorative English labels; headings speak in Korean on their own.",
+      "**Don't** put white text on marigold; use Marigold Ink.",
+      "**Don't** use cobalt or marigold for anything that is not a direction, or maple for anything that is not the student's cubes.",
+      "**Don't** wrap the board in a framed panel, sidebar or toolbar box."
+    ]
+  }
+}

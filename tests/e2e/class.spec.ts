@@ -40,7 +40,7 @@ test('교사 로그인 → 학급 생성 → 코드 발급 → 학생 입장 →
   await t.getByTestId('create-class').click()
   await t.getByTestId('open-class').first().click()
   await t.getByTestId('issue-code').click()
-  const code = (await t.getByTestId('join-code').textContent())!.trim()
+  const code = (await t.getByTestId('join-code').textContent())!.replace(/\s/g, '')
   expect(code).toMatch(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/)
 
   // 다른 교사는 이 학급을 보지 못한다

@@ -49,3 +49,14 @@ export async function build(page: Page, heights: number[][]) {
   const total = heights.flat().reduce((a, b) => a + b, 0)
   await expect(page.getByTestId('cube-count')).toContainText(String(before + total))
 }
+
+/**
+ * 화면에서 보드 중심 좌표. 넓은 화면(≥900px)에서는 Scene 의 CameraRig 가 목표 카드 열을 피하려고
+ * 시야를 오른쪽으로 min(140, 폭×0.09)px, 위로 높이×0.03 만큼 옮긴다 (setViewOffset).
+ */
+export async function boardCenter(page: Page) {
+  const box = (await page.locator('canvas').boundingBox())!
+  const shift = box.width >= 900 ? Math.min(140, box.width * 0.09) : 0
+  const lift = box.width >= 900 ? box.height * 0.03 : 0
+  return { x: box.x + box.width / 2 + shift, y: box.y + box.height / 2 - lift }
+}

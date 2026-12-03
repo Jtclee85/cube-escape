@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { boardCenter } from './helpers'
 
 const BASE = 'http://localhost:5175'
 
@@ -7,9 +8,7 @@ test('마우스: 클릭 배치·제거, 실행 취소·다시 실행·초기화,
   await page.getByTestId('start').click()
   await page.getByRole('button', { name: '위 보기' }).click()
   await page.waitForTimeout(1200)
-  const box = (await page.locator('canvas').boundingBox())!
-  const cx = box.x + box.width / 2
-  const cy = box.y + box.height / 2
+  const { x: cx, y: cy } = await boardCenter(page)
   await page.mouse.click(cx, cy)
   await page.mouse.click(cx, cy)
   await expect(page.getByTestId('cube-count')).toContainText('2')

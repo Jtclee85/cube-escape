@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { Edges, Html, OrbitControls } from '@react-three/drei'
+import { Edges, Html, OrbitControls, RoundedBox } from '@react-three/drei'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
@@ -7,6 +7,7 @@ import { ANIMATION_MS, gateProgress, type GameState } from '../core/game'
 import type { BoardSize, Cube, Direction, Heights, Mask } from '../core/types'
 import { heightsToCubes } from '../core/structure'
 import { VIEW_DIRECTIONS, type ViewId } from './views'
+import { X } from 'lucide-react'
 
 export type EditMode = 'add' | 'remove' | 'camera'
 
@@ -36,11 +37,52 @@ const GATE_TRAVEL = 9
 const GATE_THICK = 0.3
 const FRAME = 0.6
 const COLORS = {
-  back: '#2f6fd6',
-  left: '#e07b1a',
-  fail: '#d63333',
-  cube: '#e9c48a',
-  cubeEdge: '#7a5a2b',
+  back: '#2d5bd7',
+  backLip: '#1e3f9e',
+  left: '#f2b705',
+  leftLip: '#b88900',
+  fail: '#e5483a',
+  failLip: '#b23226',
+  cube: '#e7b877',
+  sky: '#cdebe3',
+  tray: '#1e6b63',
+  trayDeep: '#154d47',
+  cell: '#2a8277',
+  cellAlt: '#2f8b7f',
+  ground: '#bfe2d8',
+}
+const reducedMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+/** 단풍나무 결: 옆면은 가는 세로 결, 한 장을 모든 큐브가 함께 쓴다 */
+let grainTex: THREE.CanvasTexture | null = null
+function woodGrain() {
+  if (grainTex || typeof document === 'undefined') return grainTex
+  const c = document.createElement('canvas')
+  c.width = c.height = 256
+  const g = c.getContext('2d')!
+  g.fillStyle = '#ffffff'
+  g.fillRect(0, 0, 256, 256)
+  let seed = 7
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+  for (let i = 0; i < 46; i++) {
+    const x = rnd() * 256
+    const w = 0.6 + rnd() * 2.2
+    g.strokeStyle = `rgba(120, 72, 28, ${0.05 + rnd() * 0.12})`
+    g.lineWidth = w
+    g.beginPath()
+    g.moveTo(x, 0)
+    for (let y = 0; y <= 256; y += 16) g.lineTo(x + Math.sin(y / 40 + i) * (2 + rnd() * 3), y)
+    g.stroke()
+  }
+  grainTex = new THREE.CanvasTexture(c)
+  grainTex.colorSpace = THREE.SRGBColorSpace
+  grainTex.anisotropy = 4
+  return grainTex
+}
+/** 같은 자리의 큐브는 늘 같은 나뭇결 색 (단조로운 반복 방지) */
+function woodTone(x: number, y: number, z: number) {
+  const h = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453
+  const f = h - Math.floor(h)
+  return new THREE.Color(COLORS.cube).offsetHSL((f - 0.5) * 0.02, (f - 0.5) * 0.08, (f - 0.5) * 0.06)
 }
 
 function boardCenter(size: BoardSize) {
@@ -77,10 +119,12 @@ function gateDistance(game: GameState, now: number, dir: Direction, size: BoardS
 function Gate({ dir, mask, size, game, now }: { dir: Direction; mask: Mask; size: BoardSize; game: GameState; now: () => number }) {
   const group = useRef<THREE.Group>(null)
   const material = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: COLORS[dir], transparent: true, opacity: 0.72, depthWrite: false }),
+    () => new THREE.MeshStandardMaterial({ color: COLORS[dir], transparent: true, opacity: 0.94, roughness: 0.55, depthWrite: false }),
     [dir],
   )
   useEffect(() => () => material.dispose(), [material])
+  const camera = useThree((st) => st.camera)
+  const lip = dir === 'back' ? COLORS.backLip : COLORS.leftLip
   const cols = dir === 'back' ? size.w : size.d
   const H = size.h
 
@@ -111,7 +155,10 @@ function Gate({ dir, mask, size, game, now }: { dir: Direction; mask: Mask; size
       material.color.set(showFail ? COLORS.fail : COLORS[dir])
       const success = game.phase !== 'playing' && !!game.result?.success && !game.timedOut
       const anim = game.phase === 'result' ? 1 : (now() - (game.animStartedAt ?? 0)) / ANIMATION_MS
-      material.opacity = success && anim > 0.8 ? Math.max(0, 0.72 * (1 - (anim - 0.8) / 0.2)) : 0.72
+      // 카메라가 게이트 뒤쪽에 있으면(뒤 보기·왼쪽 보기) 판을 비춰 보이게 해서 구조물이 가리지 않게 한다
+      const behind = dir === 'back' ? camera.position.z < plane : camera.position.x < plane
+      const base = behind ? 0.38 : 0.94
+      material.opacity = success && anim > 0.8 ? Math.max(0, base * (1 - (anim - 0.8) / 0.2)) : base
     }
   })
 
@@ -123,11 +170,12 @@ function Gate({ dir, mask, size, game, now }: { dir: Direction; mask: Mask; size
         return (
           <mesh key={i} position={pos} scale={scale} renderOrder={2} material={material} raycast={() => null}>
             <boxGeometry />
-            <Edges color="#ffffff" />
+            <Edges color={lip} />
           </mesh>
         )
       })}
       <Html
+        zIndexRange={[1, 0]}
         position={dir === 'back' ? [cols / 2, H + FRAME + 0.5, 0] : [0, H + FRAME + 0.5, cols / 2]}
         center
         style={{ pointerEvents: 'none' }}
@@ -152,6 +200,23 @@ function Board({ size, heights, mode, editable, onColumn, culprits, showCulprits
   const multiTouch = useRef(false)
   const gl = useThree((s) => s.gl)
   const [hover, setHover] = useState<{ x: number; z: number } | null>(null)
+  // 빠진 큐브는 잠깐 튀어 오르며 사라지게 (연출 전용, 판 상태와 무관)
+  const prev = useRef(heights)
+  const [removed, setRemoved] = useState<{ key: string; cube: Cube }[]>([])
+  useEffect(() => {
+    const before = prev.current
+    prev.current = heights
+    if (reducedMotion || before === heights) return
+    const gone: { key: string; cube: Cube }[] = []
+    heights.forEach((row, z) =>
+      row.forEach((h, x) => {
+        for (let y = h; y < (before[z]?.[x] ?? 0); y++) gone.push({ key: `${x},${y},${z}@${performance.now()}`, cube: { x, y, z } })
+      }),
+    )
+    if (!gone.length || gone.length > 6) return
+    setRemoved((r) => [...r, ...gone])
+    setTimeout(() => setRemoved((r) => r.filter((g) => !gone.includes(g))), 260)
+  }, [heights])
 
   // 두 손가락 제스처(확대·축소) 중에는 배치하지 않는다
   useEffect(() => {
@@ -199,8 +264,8 @@ function Board({ size, heights, mode, editable, onColumn, culprits, showCulprits
           onPointerOut={() => setHover(null)}
           name={`floor-${x}-${z}`}
         >
-          <planeGeometry args={[0.96, 0.96]} />
-          <meshStandardMaterial color={(x + z) % 2 ? '#cfe3c8' : '#bcd8b3'} />
+          <planeGeometry args={[0.92, 0.92]} />
+          <meshStandardMaterial color={(x + z) % 2 ? COLORS.cellAlt : COLORS.cell} roughness={0.8} />
         </mesh>,
       )
 
@@ -209,71 +274,165 @@ function Board({ size, heights, mode, editable, onColumn, culprits, showCulprits
 
   return (
     <group>
-      {floor}
+      <mesh position={[size.w / 2, -0.16, size.d / 2]} receiveShadow raycast={() => null}>
+        <boxGeometry args={[size.w + 0.5, 0.3, size.d + 0.5]} />
+        <meshStandardMaterial color={COLORS.tray} roughness={0.7} />
+      </mesh>
+      <group position={[0, 0.005, 0]}>{floor}</group>
       {cubes.map((c) => {
         const isCulprit = showCulprits && culpritKeys.has(`${c.x},${c.y},${c.z}`)
         const isTopRemove = showRemove && hover && hover.x === c.x && hover.z === c.z && c.y === heights[c.z][c.x] - 1
         return (
-          <mesh
+          <WoodCube
             key={`${c.x},${c.y},${c.z}`}
-            position={[c.x + 0.5, c.y + 0.5, c.z + 0.5]}
+            cube={c}
+            tint={isCulprit ? 'culprit' : isTopRemove ? 'remove' : null}
             onClick={click(c.x, c.z, false)}
             onPointerMove={hoverOn(c.x, c.z)}
             onPointerOut={() => setHover(null)}
-            castShadow
-          >
-            <boxGeometry args={[0.98, 0.98, 0.98]} />
-            <meshStandardMaterial color={isCulprit ? COLORS.fail : isTopRemove ? '#f08a8a' : COLORS.cube} />
-            <Edges color={isCulprit ? '#5c0000' : COLORS.cubeEdge} />
-            {isCulprit && (
-              <Html center style={{ pointerEvents: 'none' }}>
-                <div className="culprit-mark" aria-label="튀어나온 큐브">✕</div>
-              </Html>
-            )}
-          </mesh>
+          />
         )
       })}
+      {removed.map((r) => (
+        <PopOut key={r.key} cube={r.cube} />
+      ))}
       {showGhost && hover && (
         <mesh position={[hover.x + 0.5, heights[hover.z][hover.x] + 0.5, hover.z + 0.5]} raycast={() => null}>
-          <boxGeometry args={[0.98, 0.98, 0.98]} />
-          <meshStandardMaterial color="#7fc97f" transparent opacity={0.45} depthWrite={false} />
+          <boxGeometry args={[0.96, 0.96, 0.96]} />
+          <meshStandardMaterial color="#fbfcfa" transparent opacity={0.5} depthWrite={false} />
+          <Edges color={COLORS.tray} />
         </mesh>
       )}
     </group>
   )
 }
 
-/** 바닥 방향 표시: 뒤·왼쪽·앞·오른쪽 (카메라를 돌려도 고정) */
+/** 바닥 방향 표시: 뒤·왼쪽 띠와 네 방향 글자 (카메라를 돌려도 고정) */
 function DirectionMarks({ size }: { size: BoardSize }) {
   const { w, d } = size
   return (
     <group>
-      <mesh position={[w / 2, -0.01, -0.35]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[w, 0.5]} />
-        <meshBasicMaterial color={COLORS.back} />
+      <mesh position={[w / 2, -0.005, -0.55]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+        <planeGeometry args={[w + 0.5, 0.36]} />
+        <meshStandardMaterial color={COLORS.back} />
       </mesh>
-      <mesh position={[-0.35, -0.01, d / 2]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.5, d]} />
-        <meshBasicMaterial color={COLORS.left} />
+      <mesh position={[-0.55, -0.005, d / 2]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+        <planeGeometry args={[0.36, d + 0.5]} />
+        <meshStandardMaterial color={COLORS.left} />
       </mesh>
-      <mesh position={[w / 2, -0.02, d / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[w + 30, d + 30]} />
-        <meshStandardMaterial color="#eef3f7" />
+      <mesh position={[w / 2, -0.32, d / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow raycast={() => null}>
+        <circleGeometry args={[120, 64]} />
+        <meshBasicMaterial color={COLORS.ground} />
       </mesh>
-      <Html position={[w / 2, 0, -1.1]} center style={{ pointerEvents: 'none' }}>
-        <div className="floor-label back">▲ 뒤</div>
+      <Html zIndexRange={[1, 0]} position={[w / 2, 0, -1.25]} center style={{ pointerEvents: 'none' }}>
+        <div className="floor-label back">뒤</div>
       </Html>
-      <Html position={[-1.1, 0, d / 2]} center style={{ pointerEvents: 'none' }}>
-        <div className="floor-label left">◀ 왼쪽</div>
+      <Html zIndexRange={[1, 0]} position={[-1.25, 0, d / 2]} center style={{ pointerEvents: 'none' }}>
+        <div className="floor-label left">왼쪽</div>
       </Html>
-      <Html position={[w / 2, 0, d + 0.8]} center style={{ pointerEvents: 'none' }}>
-        <div className="floor-label">앞 ▼</div>
+      <Html zIndexRange={[1, 0]} position={[w / 2, 0, d + 0.9]} center style={{ pointerEvents: 'none' }}>
+        <div className="floor-label">앞</div>
       </Html>
-      <Html position={[w + 0.8, 0, d / 2]} center style={{ pointerEvents: 'none' }}>
-        <div className="floor-label">오른쪽 ▶</div>
+      <Html zIndexRange={[1, 0]} position={[w + 0.9, 0, d / 2]} center style={{ pointerEvents: 'none' }}>
+        <div className="floor-label">오른쪽</div>
       </Html>
     </group>
   )
+}
+
+/** 나무 큐브: 놓일 때 위에서 톡 떨어져 살짝 눌렸다 돌아온다 */
+function WoodCube({
+  cube,
+  tint,
+  onClick,
+  onPointerMove,
+  onPointerOut,
+}: {
+  cube: Cube
+  tint: 'culprit' | 'remove' | null
+  onClick: (e: ThreeEvent<MouseEvent>) => void
+  onPointerMove: (e: ThreeEvent<PointerEvent>) => void
+  onPointerOut: () => void
+}) {
+  const ref = useRef<THREE.Group>(null)
+  const born = useRef(performance.now())
+  const settled = useRef(reducedMotion)
+  const tone = useMemo(() => woodTone(cube.x, cube.y, cube.z), [cube.x, cube.y, cube.z])
+  useFrame(() => {
+    if (settled.current || !ref.current) return
+    const t = (performance.now() - born.current) / 1000
+    const g = ref.current
+    if (t < 0.14) {
+      // 낙하
+      const k = t / 0.14
+      g.position.y = (1 - k * k) * 0.7
+      g.scale.set(1, 1, 1)
+    } else if (t < 0.34) {
+      // 안착: 감쇠 진동으로 살짝 눌림
+      const k = (t - 0.14) / 0.2
+      const sq = Math.sin(k * Math.PI * 2) * 0.09 * (1 - k)
+      g.position.y = 0
+      g.scale.set(1 + sq * 0.5, 1 - sq, 1 + sq * 0.5)
+    } else {
+      g.position.y = 0
+      g.scale.set(1, 1, 1)
+      settled.current = true
+    }
+  })
+  const color = tint === 'culprit' ? COLORS.fail : tint === 'remove' ? '#f3a79f' : tone
+  return (
+    <group position={[cube.x + 0.5, cube.y + 0.5, cube.z + 0.5]}>
+      <group ref={ref} position={[0, settled.current ? 0 : 0.7, 0]}>
+        <RoundedBox args={[0.96, 0.96, 0.96]} radius={0.07} smoothness={3} castShadow receiveShadow onClick={onClick} onPointerMove={onPointerMove} onPointerOut={onPointerOut}>
+          <meshStandardMaterial color={color} map={tint ? null : woodGrain()} roughness={0.62} />
+        </RoundedBox>
+      </group>
+      {tint === 'culprit' && (
+        <Html zIndexRange={[1, 0]} center style={{ pointerEvents: 'none' }}>
+          <div className="culprit-mark" aria-label="튀어나온 큐브">
+            <X aria-hidden strokeWidth={3.5} />
+          </div>
+        </Html>
+      )}
+    </group>
+  )
+}
+
+/** 빠진 큐브: 위로 튀며 작아진다 (클릭 불가 장식) */
+function PopOut({ cube }: { cube: Cube }) {
+  const ref = useRef<THREE.Mesh>(null)
+  const born = useRef(performance.now())
+  const mat = useRef<THREE.MeshStandardMaterial>(null)
+  useFrame(() => {
+    const k = Math.min(1, (performance.now() - born.current) / 240)
+    if (ref.current) {
+      ref.current.position.y = cube.y + 0.5 + k * 0.6
+      ref.current.scale.setScalar(1 - k * 0.7)
+    }
+    if (mat.current) mat.current.opacity = 1 - k
+  })
+  return (
+    <RoundedBox ref={ref} args={[0.96, 0.96, 0.96]} radius={0.07} smoothness={3} position={[cube.x + 0.5, cube.y + 0.5, cube.z + 0.5]} raycast={() => null}>
+      <meshStandardMaterial ref={mat} color={woodTone(cube.x, cube.y, cube.z)} map={woodGrain()} transparent depthWrite={false} />
+    </RoundedBox>
+  )
+}
+
+/** 성공하면 구조물이 통통 두 번 뛴다 */
+function SuccessHop({ game, now, children }: { game: GameState; now: () => number; children: React.ReactNode }) {
+  const ref = useRef<THREE.Group>(null)
+  useFrame(() => {
+    if (!ref.current) return
+    const success = game.phase === 'animating' && !!game.result?.success && !game.timedOut
+    if (!success || reducedMotion) {
+      ref.current.position.y = 0
+      return
+    }
+    const t = (now() - (game.animStartedAt ?? 0)) / ANIMATION_MS
+    const k = (t - 0.62) / 0.38
+    ref.current.position.y = k > 0 && k < 1 ? Math.abs(Math.sin(k * Math.PI * 2)) * 0.35 * (1 - k * 0.5) : 0
+  })
+  return <group ref={ref}>{children}</group>
 }
 
 function CameraRig({ size, command, mode }: { size: BoardSize; command: CameraCommand | null; mode: EditMode }) {
@@ -281,7 +440,17 @@ function CameraRig({ size, command, mode }: { size: BoardSize; command: CameraCo
   const camera = useThree((s) => s.camera)
   const anim = useRef<{ from: THREE.Vector3; to: THREE.Vector3; start: number } | null>(null)
   const center = useMemo(() => boardCenter(size), [size])
-  const baseDist = Math.max(size.w, size.d, size.h) * 2.8 + 3.5
+  const view = useThree((s) => s.size)
+  // 넓은 화면: 왼쪽 목표 카드 열을 피해 보드를 오른쪽 빈 무대 가운데에 둔다
+  useEffect(() => {
+    const cam = camera as THREE.PerspectiveCamera
+    if (view.width >= 900) cam.setViewOffset(view.width, view.height, -Math.min(140, view.width * 0.09), view.height * 0.03, view.width, view.height)
+    else cam.clearViewOffset()
+    cam.updateProjectionMatrix()
+  }, [camera, view.width, view.height])
+  const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height))
+  // 좁은(세로) 화면일수록 멀리서 찍어 트레이와 다가오는 게이트가 화면 안에 들어오게
+  const baseDist = (Math.max(size.w, size.d, size.h) * 2.9 + 4.5) * (aspect < 1.6 ? 1 + (1.6 - aspect) * 0.35 : 1)
 
   useEffect(() => {
     const o = VIEW_DIRECTIONS.home.offset
@@ -328,7 +497,7 @@ function CameraRig({ size, command, mode }: { size: BoardSize; command: CameraCo
       enableRotate={mode === 'camera'}
       enableZoom
       minDistance={4}
-      maxDistance={40}
+      maxDistance={45}
       maxPolarAngle={Math.PI / 2 - 0.05}
       touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN }}
     />
@@ -350,26 +519,31 @@ export default function Scene(props: SceneProps) {
 
   return (
     <Canvas
-      shadows
+      shadows={{ type: THREE.PCFShadowMap }}
+      flat
       camera={{ fov: 40, near: 0.1, far: 200, position: [10, 9, 12] }}
       dpr={[1, 2]}
       className={`scene mode-${props.mode}`}
       data-testid="scene"
-      onCreated={({ gl }) => gl.setClearColor('#dfeaf3')}
+      onCreated={({ gl }) => gl.setClearColor(COLORS.sky)}
     >
-      <ambientLight intensity={0.75} />
-      <directionalLight position={[6, 12, 8]} intensity={1.3} castShadow />
-      <directionalLight position={[-6, 6, -4]} intensity={0.4} />
+      <hemisphereLight args={['#ffffff', '#9cc9bd', 1.15]} />
+      <directionalLight position={[7, 13, 9]} intensity={1.8} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0004}>
+        <orthographicCamera attach="shadow-camera" args={[-8, 8, 8, -8, 0.5, 40]} />
+      </directionalLight>
+      <directionalLight position={[-6, 6, -4]} intensity={0.35} />
       <DirectionMarks size={size} />
-      <Board
-        size={size}
-        heights={props.heights}
-        mode={props.mode}
-        editable={props.editable}
-        onColumn={props.onColumn}
-        culprits={culprits}
-        showCulprits={showCulprits}
-      />
+      <SuccessHop game={game} now={props.now}>
+        <Board
+          size={size}
+          heights={props.heights}
+          mode={props.mode}
+          editable={props.editable}
+          onColumn={props.onColumn}
+          culprits={culprits}
+          showCulprits={showCulprits}
+        />
+      </SuccessHop>
       <Gate dir="back" mask={props.back} size={size} game={game} now={props.now} />
       <Gate dir="left" mask={props.left} size={size} game={game} now={props.now} />
       <CameraRig size={size} command={props.camera} mode={props.mode} />

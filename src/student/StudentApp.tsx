@@ -5,6 +5,23 @@ import { heightsToCubes } from '../core/structure'
 import GameScreen from '../game/GameScreen'
 import { ApiError, classModeStatus, studentApi, type PublicMission, type StudentState } from '../lib/api'
 import { navigate } from '../lib/router'
+import { Foot, PENDING_CODE_KEY, Wordmark } from '../ui/Home'
+import { ArrowRight, Box, LogOut, Timer } from 'lucide-react'
+
+function Shell({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
+  return (
+    <div className="playfield">
+      <div className="playfield-inner">
+        <div className="topline">
+          <Wordmark />
+          {right}
+        </div>
+        <main>{children}</main>
+        <Foot />
+      </div>
+    </div>
+  )
+}
 
 /**
  * 학생 세션은 sessionStorage 에만 둔다: 새로고침에는 유지되고, 탭(브라우저)을 닫으면 사라져
@@ -55,86 +72,97 @@ export default function StudentApp() {
 }
 
 function JoinForm({ onJoined, notice }: { onJoined: (s: Omit<Session, 'confirmed'>) => void; notice: string | null }) {
-  const [code, setCode] = useState('')
+  const [code, setCode] = useState(() => sessionStorage.getItem(PENDING_CODE_KEY) ?? '')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [status, setStatus] = useState<string | null>(null)
-  useEffect(() => {
-    classModeStatus().then(setStatus)
-  }, [])
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const join = async (c: string) => {
     setBusy(true)
     setError(null)
     try {
-      onJoined(await studentApi.join(code))
+      onJoined(await studentApi.join(c))
     } catch (err) {
       setError(err instanceof Error ? err.message : '입장하지 못했어요.')
     } finally {
       setBusy(false)
     }
   }
+  useEffect(() => {
+    classModeStatus().then(setStatus)
+    // 처음 화면에서 입력한 코드는 한 번만 자동으로 보낸다
+    const pending = sessionStorage.getItem(PENDING_CODE_KEY)
+    sessionStorage.removeItem(PENDING_CODE_KEY)
+    if (pending && pending.replace(/[\s-]/g, '').length === 6) void join(pending)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const ok = code.replace(/[\s-]/g, '').length === 6
   return (
-    <div className="page">
-      <button className="link" onClick={() => navigate('/')}>
-        ← 처음으로
-      </button>
-      <h1>학급코드로 입장</h1>
-      {notice && <p className="notice">{notice}</p>}
-      {status === 'not_configured' && (
-        <p className="notice" data-testid="class-not-configured">
-          이 사이트의 학급 기능이 아직 설정되지 않았어요(서버 설정 필요). 지금은 <b>데모 모드</b>만 이용할 수 있어요.
-        </p>
-      )}
-      {status === 'unreachable' && <p className="notice">학급 서버에 연결할 수 없어요. 잠시 후 다시 시도하세요.</p>}
-      <form onSubmit={submit} className="panel">
-        <label htmlFor="code">
-          선생님이 알려 준 <b>6자리 코드</b>
-        </label>
-        <div className="row" style={{ marginTop: '0.5rem' }}>
-          <input
-            id="code"
-            className="code-input"
-            value={code}
-            onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 8))}
-            autoComplete="off"
-            autoCapitalize="characters"
-            spellCheck={false}
-            maxLength={8}
-            data-testid="code-input"
-          />
-          <button className="primary big" disabled={busy || code.replace(/[\s-]/g, '').length !== 6} data-testid="join">
-            {busy ? '확인 중…' : '입장'}
-          </button>
-        </div>
-        {error && (
-          <p className="error" role="alert">
-            {error}
+    <Shell>
+      <div className="stage-card">
+        <h1>학급 입장</h1>
+        {notice && <p className="notice">{notice}</p>}
+        {status === 'not_configured' && (
+          <p className="notice" data-testid="class-not-configured">
+            이 사이트는 아직 학급 기능이 설정되지 않았어요(서버 설정 필요). 지금은 <b>연습장</b>만 쓸 수 있어요.
           </p>
         )}
-        <p className="small">이름·이메일·전화번호 같은 개인정보는 묻지 않아요. 입장하면 자동으로 별칭이 정해져요.</p>
-      </form>
-    </div>
+        {status === 'unreachable' && <p className="notice">학급 서버에 연결할 수 없어요. 잠시 후 다시 해 봐요.</p>}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            void join(code)
+          }}
+        >
+          <label className="code-label" htmlFor="code">
+            선생님이 알려 준 코드 6자리
+          </label>
+          <div className="code-entry">
+            <input
+              id="code"
+              className="code-input"
+              value={code}
+              onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 8))}
+              placeholder="ABC234"
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              maxLength={8}
+              data-testid="code-input"
+            />
+            <button className="go big" disabled={busy || !ok} data-testid="join">
+              {busy ? '확인 중…' : '입장'} {!busy && <ArrowRight aria-hidden />}
+            </button>
+          </div>
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+        </form>
+        <p className="small" style={{ marginTop: '1.2rem' }}>
+          이름·이메일·전화번호는 묻지 않아요. 들어가면 별칭이 자동으로 정해져요.
+        </p>
+      </div>
+    </Shell>
   )
 }
 
 function AliasConfirm({ session, onOk }: { session: Session; onOk: () => void }) {
   return (
-    <div className="page">
-      <div className="panel" style={{ textAlign: 'center' }}>
-        <p>
-          <b>{session.className}</b>에 입장했어요.
+    <Shell>
+      <div className="stage-card" style={{ textAlign: 'center' }}>
+        <p className="status-line" style={{ justifyContent: 'center' }}>
+          {session.className}에 들어왔어요. 오늘 나의 별칭은
         </p>
-        <p>오늘 나의 별칭은</p>
         <p className="alias" data-testid="alias">
           {session.alias}
         </p>
-        <p className="small">선생님 화면에는 이 별칭으로 보여요. 별칭은 자동으로 정해지며 바꿀 수 없어요.</p>
-        <button className="primary big" onClick={onOk} data-testid="alias-ok">
-          확인
+        <p className="small">선생님 화면에는 이 별칭으로 보여요. 별칭은 자동으로 정해지고 바꿀 수 없어요.</p>
+        <button className="go big" onClick={onOk} data-testid="alias-ok" style={{ marginTop: '1rem' }}>
+          좋아요
         </button>
       </div>
-    </div>
+    </Shell>
   )
 }
 
@@ -194,37 +222,66 @@ function Classroom({ session, onEnded, onLeave }: { session: Session; onEnded: (
 
   const m = state?.mission
   return (
-    <div className="page">
-      <div className="row" style={{ justifyContent: 'space-between' }}>
-        <div>
-          <span className="badge class">학급 모드</span> <b>{session.className}</b> · 나의 별칭 <b data-testid="lobby-alias">{session.alias}</b>
-        </div>
-        <button onClick={onLeave}>나가기</button>
+    <Shell
+      right={
+        <button onClick={onLeave}>
+          <LogOut aria-hidden /> 나가기
+        </button>
+      }
+    >
+      <div className="stage-card">
+        {error && <p className="error">{error}</p>}
+        {!state ? (
+          <p className="loading">불러오는 중…</p>
+        ) : !m ? (
+          <div data-testid="lobby-waiting">
+            <h1>
+              대기실
+              <span className="waiting-dots" aria-hidden>
+                <i />
+                <i />
+                <i />
+              </span>
+            </h1>
+            <p className="status-line">
+              <b className="who" data-testid="lobby-alias">
+                {session.alias}
+              </b>
+              <span>{session.className}</span>
+            </p>
+            <p>선생님이 미션을 시작하면 바로 여기에 나타나요.</p>
+          </div>
+        ) : (
+          <div data-testid="lobby-mission">
+            <h1>미션 도착!</h1>
+            <p className="status-line">
+              <b className="who">
+                {session.alias}
+              </b>
+              <span>{session.className}</span>
+            </p>
+            <div className="facts">
+              <span>
+                <Box aria-hidden />
+                {isDifficultyId(m.difficulty) ? DIFFICULTIES[m.difficulty].label : m.difficulty} · {m.target.size.w}×{m.target.size.h}×{m.target.size.d}
+              </span>
+              <span>
+                <Timer aria-hidden />
+                {m.timeLimitSec ? `${m.timeLimitSec}초` : '시간 제한 없음'}
+              </span>
+            </div>
+            {state.summary.attempts > 0 && (
+              <p className="small">
+                지금까지 {state.summary.attempts}번 도전 · {state.summary.successes}번 성공
+              </p>
+            )}
+            <button className="go big" onClick={() => setPlaying({ mission: m, resume: false })} data-testid="enter-mission">
+              미션 시작하러 가기 <ArrowRight aria-hidden />
+            </button>
+          </div>
+        )}
       </div>
-      {error && <p className="error">{error}</p>}
-      {!state ? (
-        <p className="loading">불러오는 중…</p>
-      ) : !m ? (
-        <div className="panel" data-testid="lobby-waiting">
-          <h2>대기실</h2>
-          <p>선생님이 미션을 시작하면 여기에 나타나요. 잠시 기다려 주세요… ⏳</p>
-        </div>
-      ) : (
-        <div className="panel" data-testid="lobby-mission">
-          <h2>미션이 시작됐어요!</h2>
-          <p>
-            난이도 <b>{isDifficultyId(m.difficulty) ? DIFFICULTIES[m.difficulty].label : m.difficulty}</b> · 보드 {m.target.size.w}×{m.target.size.h}×
-            {m.target.size.d} · {m.timeLimitSec ? `제한 시간 ${m.timeLimitSec}초` : '시간 제한 없음'}
-          </p>
-          <p className="small">
-            지금까지 도전 {state.summary.attempts}번 · 성공 {state.summary.successes}번
-          </p>
-          <button className="primary big" onClick={() => setPlaying({ mission: m, resume: false })} data-testid="enter-mission">
-            미션 하러 가기
-          </button>
-        </div>
-      )}
-    </div>
+    </Shell>
   )
 }
 
@@ -250,7 +307,7 @@ function ClassMission({
       timeLimitSec={mission.timeLimitSec}
       showHint={mission.showHint}
       title={`${isDifficultyId(mission.difficulty) ? DIFFICULTIES[mission.difficulty].label : ''} 미션`}
-      badge={<span className="badge class">학급 모드 · {alias}</span>}
+      note={alias}
       now={now}
       persistKey={`ce.board.${mission.id}`}
       start={async () => {

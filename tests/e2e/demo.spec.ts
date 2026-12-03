@@ -33,7 +33,9 @@ test('목표보다 작은 구조물은 실패하고 ○ 부족 칸을 보여 준
   await page.getByTestId('submit').click()
   const result = page.getByTestId('result')
   await expect(result).toContainText('실패', { timeout: 8000 })
-  await expect(result).toContainText('○ 아직 채우지 못한 구멍')
+  await expect(result).toContainText('아직 채우지 못한 구멍')
+  // ○ 는 목표 카드와 같은 선 아이콘으로 그린다
+  await expect(result.locator('.inline-mark.missing').first()).toBeVisible()
   await expect(page.locator('[data-testid=target-back] .cell.missing, [data-testid=target-left] .cell.missing').first()).toBeVisible()
   // 제출 후에는 수정 불가
   await expect(page.getByTestId('undo')).toBeDisabled()
@@ -63,7 +65,8 @@ test('튀어나온 큐브는 ✕ 로 표시된다', async ({ page }) => {
   expect(added).toBe(true)
   await build(page, extra)
   await page.getByTestId('submit').click()
-  await expect(page.getByTestId('result')).toContainText('✕ 구멍 밖으로 튀어나온 칸', { timeout: 8000 })
+  await expect(page.getByTestId('result')).toContainText('구멍 밖으로 튀어나온 칸', { timeout: 8000 })
+  await expect(page.getByTestId('result').locator('.inline-mark.extra').first()).toBeVisible()
   await expect(page.locator('.cell.extra').first()).toBeVisible()
   await expect(page.locator('.culprit-mark').first()).toBeVisible()
 })

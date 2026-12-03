@@ -8,7 +8,7 @@ export type ViewId = Direction | 'home' | 'top'
  * 왼쪽 보기: 카메라가 x 가 작은 쪽에 서서 +x 방향을 본다 → 2D '왼쪽 목표'와 같은 모습.
  */
 export const VIEW_DIRECTIONS: Record<ViewId, { offset: [number, number, number]; label: string }> = {
-  home: { offset: [0.9, 0.85, 1.15], label: '기본 시점' },
+  home: { offset: [0.95, 0.68, 1.25], label: '기본 시점' },
   back: { offset: [0, 0.18, -1], label: '뒤에서 보기' },
   left: { offset: [-1, 0.18, 0], label: '왼쪽에서 보기' },
   top: { offset: [0, 1, 0.02], label: '위에서 보기' },

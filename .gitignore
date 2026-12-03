@@ -27,3 +27,9 @@ dist-ssr
 test-results
 playwright-report
 .env
+
+# Impeccable 작업 산출물 (스크린샷·임시 파일)
+.impeccable/review/
+.impeccable/build/
+.impeccable/mocks/
+.shoot.mjs
